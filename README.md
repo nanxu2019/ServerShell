@@ -1,182 +1,123 @@
-English | [简体中文](README_zh.md)
+简体中文 | [English](README_en.md) | [日本語](README_ja.md)
 
-<h2 align="center">Flutter Server Box</h2>
+<h2 align="center">ServerShell</h2>
 
 <div align="center">
-  <a href="https://discord.gg/SsVNbRhK7w"><img alt="discord" src="https://img.shields.io/badge/Discord-lpkt-purple"></a>
-  <a href="https://qm.qq.com/q/daCGa7eShG"><img alt="qq" src="https://img.shields.io/badge/QQ-Group-pink"></a>
-  <a href="https://t.me/lpktg"><img alt="telegram" src="https://img.shields.io/badge/Telegram-lpktg-green"></a>
-  <a href="https://lollipopkit.com/donate"><img alt="donate" src="https://img.shields.io/badge/donate-me-pink"></a>
+  <a href="https://qm.qq.com/q/qZ4Gk1han0"><img alt="qq" src="https://img.shields.io/badge/QQ-群-pink"></a>
+  <a href="https://afdian.com/a/OJingJing"><img alt="donate" src="https://img.shields.io/badge/捐赠-我-pink"></a>
 </div>
 
-<p align="center">
-A Flutter+Rust project which provides charts to display Linux, Unix and Windows server status and tools to manage servers.
-<br>
-Read the <a href="https://serverbox.lollipopkit.com/docs/">documentation site</a> for user guides, architecture notes, and development instructions.
-</p>
+ServerShell 是 [ServerBox](https://github.com/lollipopkit/flutter_server_box) 的 HarmonyOS NEXT 原生移植版本，
+沿用 ServerBox 的服务器管理能力，界面与业务层以 ArkTS / ArkUI 重写，SSH、SFTP、远程桌面等底层协议
+由 Rust crate 交叉编译为 `.so`，通过 NAPI 桥供 ArkTS 调用。
 
-## Acknowledgements
+- 应用名：`ServerShell`
+- 包名：`top.nanxu.servershell`
+- 模型版本：`5.0.0`，`compatibleSdkVersion` 6.1.1(24)，`targetSdkVersion` 26.0.0
+- 移植版代码：[`harmony/`](harmony/)
 
-Special thanks to <a href="https://github.com/TerminalStudio/dartssh2">dartssh2</a> & <a href="https://github.com/TerminalStudio/xterm.dart">xterm.dart</a>.
-Thanks to my partner for their emotional and financial support.
-Thanks to <a href="https://openai.com">OpenAI</a> for providing six months of ChatGPT Pro 20x subscription.
+## 效果图
 
-## Screenshots
+| 服务器列表 | 实时监控 | SSH 终端 |
+|---|---|---|
+| <img src="harmony/docs/screenshots/01-servers.jpg" width="240" alt="服务器列表"> | <img src="harmony/docs/screenshots/02-monitor.jpg" width="240" alt="实时监控"> | <img src="harmony/docs/screenshots/03-terminal.jpg" width="240" alt="SSH 终端"> |
 
-<table>
-  <tr>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/home.jpg?v=20261125" alt="Desktop server list"></td>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/server-details.jpg?v=20261125" alt="Desktop server details"></td>
-  </tr>
-  <tr>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/terminal.jpg?v=20261125" alt="Desktop terminal"></td>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/files.jpg?v=20261125" alt="Desktop files"></td>
-  </tr>
-</table>
+| 文件管理（SFTP） | Docker 容器 | 外观设置 |
+|---|---|---|
+| <img src="harmony/docs/screenshots/04-files.jpg" width="240" alt="文件管理"> | <img src="harmony/docs/screenshots/05-docker.jpg" width="240" alt="Docker 容器"> | <img src="harmony/docs/screenshots/06-appearance.jpg" width="240" alt="外观设置"> |
 
-<table>
-  <tr>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/home.jpg" alt="iPhone server list"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/server-details.jpg" alt="iPhone server details"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/terminal.jpg" alt="iPhone terminal"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/files.jpg" alt="iPhone files"></td>
-  </tr>
-</table>
+| 主题商店 · 字体 | 主题商店 · 背景 | 应用设置 |
+|---|---|---|
+| <img src="harmony/docs/screenshots/07-theme-fonts.jpg" width="240" alt="主题商店-字体"> | <img src="harmony/docs/screenshots/08-theme-background.jpg" width="240" alt="主题商店-背景"> | <img src="harmony/docs/screenshots/09-settings.jpg" width="240" alt="应用设置"> |
 
-<details>
-<summary>More screenshots (Desktop, iPhone Duo, iPhone)</summary>
-<br>
+## 功能概览
 
-**Desktop**
-<table>
-  <tr>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/container.jpg?v=20261125" alt="Desktop containers"></td>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/process.jpg?v=20261125" alt="Desktop processes"></td>
-  </tr>
-  <tr>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/users.jpg?v=20261125" alt="Desktop users"></td>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/agent.jpg?v=20261125" alt="Desktop Agent"></td>
-  </tr>
-  <tr>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/settings.jpg?v=20261125" alt="Desktop themes and settings"></td>
-    <td><img width="420" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/mac/more.jpg?v=20261125" alt="Desktop tools"></td>
-  </tr>
-</table>
+| 模块 | 说明 |
+|---|---|
+| 服务器管理 | 服务器增删改查、分组、状态卡片（桌面卡片 FormAbility） |
+| SSH 终端 | 多会话终端、ANSI 解析、快捷键绑定、sudo 交互、保活 |
+| SFTP / 文件 | 目录浏览、上传下载、重命名、删除、编辑 |
+| 状态监控 | CPU / 内存 / 磁盘 / 网络采样与折线图 |
+| 容器 | Docker 容器与镜像列表、启停、日志 |
+| 远程桌面 | RDP（IronRDP）、VNC 画面渲染 |
+| 工具箱 | 端口转发、防火墙、存储、定时任务、共享目录 |
+| 主题与字体 | 主题商店、图标包、字体库、主题云同步 |
+| 其它 | 多语言、二维码分享、生物识别解锁、后台保活 |
 
-**iPhone Duo**
-<table>
-  <tr>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/home.jpg" alt="iPhone Duo server list"></td>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/server-details.jpg" alt="iPhone Duo server details"></td>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/terminal.jpg" alt="iPhone Duo terminal"></td>
-  </tr>
-  <tr>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/files.jpg" alt="iPhone Duo files"></td>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/agent.jpg" alt="iPhone Duo Agent"></td>
-    <td><img width="280" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone-duo/settings.jpg" alt="iPhone Duo themes and settings"></td>
-  </tr>
-</table>
+## 仓库结构
 
-**iPhone**
-<table>
-  <tr>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/container.jpg" alt="iPhone containers"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/process.jpg" alt="iPhone processes"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/services.jpg" alt="iPhone services"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/users.jpg" alt="iPhone users"></td>
-  </tr>
-  <tr>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/agent.jpg" alt="iPhone Agent"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/bench.jpg" alt="iPhone benchmark"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/virt.jpg" alt="iPhone virtualization"></td>
-    <td><img width="180" loading="lazy" src="https://cdn.lollipopkit.com/serverbox/screenshot/iphone/themes.jpg" alt="iPhone theme store"></td>
-  </tr>
-</table>
-</details>
+```
+harmony/                   HarmonyOS NEXT 移植版
+  AppScope/                应用级配置与图标
+  entry/                   主模块（ArkTS + NAPI C++ + 资源）
+    src/main/ets/          ArkTS 业务代码
+      entryability/        应用与卡片 Ability
+      model/ net/ store/   数据模型、网络探测、全局状态
+      service/             SSH / SFTP / RDP / VNC / 主题 / 国际化等能力
+      util/ view/ pages/   工具函数、组件与页面
+      formwidget/          桌面卡片 UI
+    src/main/cpp/          NAPI 桥（dlopen 加载 libsbm_ssh.so）
+    src/main/resources/    多语言、字体、图标包、主题商店数据
+  crates/sbm_ssh/          Rust 内核（russh + IronRDP + VNC，导出 C ABI）
+  scripts/                 Rust 交叉编译脚本
+  docs/screenshots/        README 效果图
+lib/ android/ ios/ linux/  上游 ServerBox 的 Flutter 工程（保持上游原样）
+macos/ windows/ packages/
+third_party/ironrdp/       IronRDP 依赖（git submodule，移植版与上游共用）
+```
 
+## 构建
 
-## Installation
+以下命令均在 `harmony/` 目录下执行。
 
-| Platform | Download |
-| --- | --- |
-| iOS | [AppStore](https://apps.apple.com/app/id1586449703) / [GitHub](https://github.com/lollipopkit/flutter_server_box/releases) (`_NoSign.ipa`, unsigned, you need to sign it yourself) |
-| macOS | [GitHub](https://github.com/lollipopkit/flutter_server_box/releases) (architecture-specific `.dmg`) / `brew install --cask server-box` |
-| Android | [GitHub](https://github.com/lollipopkit/flutter_server_box/releases) / [F-Droid](https://f-droid.org/packages/tech.lolli.toolbox) / [OpenAPK](https://www.openapk.net/serverbox/tech.lolli.toolbox/) |
-| Windows | [GitHub](https://github.com/lollipopkit/flutter_server_box/releases) (`.exe` installer & portable `.zip`) / `winget install lollipopkit.serverbox` / `scoop bucket add extras && scoop install extras/serverbox` |
-| Linux | [GitHub](https://github.com/lollipopkit/flutter_server_box/releases) (`.deb`, `.rpm`, `.AppImage`, portable `.tar.gz`) |
+### 1. 环境
 
-Download packages only from sources you trust.
+- DevEco Studio（含 HarmonyOS SDK 6.1.1(24) 及以上）
+- Rust stable 与 `aarch64-unknown-linux-ohos` / `x86_64-unknown-linux-ohos` 目标
+- OHOS NDK（DevEco Studio 自带，路径写入 `OHOS_NATIVE_HOME` 或 `DEVECO_STUDIO_HOME`）
 
-## Features
+### 2. 取子模块与依赖
 
-**Connecting**
+```bash
+git submodule update --init --recursive
+cd harmony
+ohpm install
+```
 
-- Connect directly over SSH, through a jump host or with a `ProxyCommand`, with [SSH host key and CA certificate verification](https://serverbox.lollipopkit.com/docs/advanced/host-keys/), private key management, LAN SSH discovery, Wake-on-LAN and [bulk JSON import](https://serverbox.lollipopkit.com/docs/advanced/bulk-import/).
-- Connect over HTTP through the [Monitor](https://serverbox.lollipopkit.com/docs/advanced/monitor-agent/) when you do not want to expose a host's SSH port. A server can use both SSH and Monitor, with automatic fallback if one is unavailable.
-- Open a shell on this device or install a Linux userland ([local terminal](https://serverbox.lollipopkit.com/docs/advanced/local-terminal/)) on supported platforms.
+### 3. 编译 Rust 内核
 
-**Watching**
+```bash
+cp crates/sbm_ssh/.cargo/config.toml.example crates/sbm_ssh/.cargo/config.toml
+powershell -ExecutionPolicy Bypass -File scripts/build_rust_ohos.ps1
+```
 
-- Live and historical charts for CPU, memory, swap, disks, disk I/O and network, plus sensors, GPUs (NVIDIA, AMD), batteries, disk S.M.A.R.T. and [custom commands](https://serverbox.lollipopkit.com/docs/advanced/custom-commands/).
-- See all servers at a glance, filter them by tag or view them on a [globe](https://serverbox.lollipopkit.com/docs/advanced/globe/).
-- Push alerts (with custom threshold rules and notification channels), [home-screen widgets](https://serverbox.lollipopkit.com/docs/advanced/widgets/), a watchOS app and a macOS menu bar tray. The Monitor keeps alerts, widgets and the watch app working while the app is closed.
+脚本按 `.cargo/config.toml` 中的 linker / ar 交叉编译，并把 `libsbm_ssh.so` 复制到
+`entry/libs/arm64-v8a/` 与 `entry/libs/x86_64/`（该目录不入库）。
 
-**Working on a server**
+### 4. 编译 HAP
 
-- A full terminal with virtual keys on phones, tmux integration, [program status](https://serverbox.lollipopkit.com/docs/advanced/program-status/) indicators and notifications, plus a [workspace](https://serverbox.lollipopkit.com/docs/advanced/workspace/) with split panes that can send input to several terminals at once.
-- Browse, upload, download and edit files over SFTP, SCP or the Monitor file API. Markdown files open in a rendered preview.
-- [RDP and VNC](https://serverbox.lollipopkit.com/docs/advanced/remote-desktop/), to the server itself or to a desktop it can reach.
-- Docker and Podman, processes, systemd services, users and groups, firewall rules (`ufw`, `firewalld`), storage management (disks, RAID, ZFS), network shares (SMB, NFS), scheduled tasks, power actions, port forwards and snippets.
-- Virtual machines and containers on libvirt and Proxmox VE (snapshots, hardware, backups, VNC and serial consoles), and a server's hardware over Redfish ([BMC](https://serverbox.lollipopkit.com/docs/advanced/bmc/)).
-- Benchmarks (YABS) and `iperf`.
-- **Monitor web panel:** a desktop-style web UI served by the Monitor with built-in server tools, Docker Compose [Monitor Apps](https://serverbox.lollipopkit.com/docs/advanced/monitor-apps/), sandboxed third-party [Desk Apps](https://serverbox.lollipopkit.com/docs/advanced/monitor-desk-apps/) (`.fsba`), encrypted [Monitor settings backup](https://serverbox.lollipopkit.com/docs/advanced/monitor-backup/) and [Monitor Agent Mode](https://serverbox.lollipopkit.com/docs/advanced/monitor-agent-mode/).
+在 DevEco Studio 中打开 `harmony/` 工程执行 `assembleHap`，或使用命令行 hvigor 任务。
 
-**AI & Automation**
+## 上游 Flutter 工程
 
-- A built-in [AI Agent](https://serverbox.lollipopkit.com/docs/advanced/agent/) that works with your servers and the model providers, MCP servers and skills you choose.
-- A built-in [App MCP server](https://serverbox.lollipopkit.com/docs/advanced/app-mcp/) (HTTP and stdio bridge) with scoped tokens so external MCP clients can reach every server ServerBox manages.
-- [`serverbox://` links](https://serverbox.lollipopkit.com/docs/advanced/url-scheme/) to open a server, tool or snippet from Shortcuts, launchers and scripts.
+本仓库 fork 自 [lollipopkit/flutter_server_box](https://github.com/lollipopkit/flutter_server_box)，
+`main` 分支上除本页与 `harmony/` 外，其余目录均为上游原样保留的 Flutter 工程，可正常按上游方式构建，
+其说明见 [README_flutter.md](README_flutter.md)（[中文](README_zh_flutter.md)）。
 
-**Making it yours**
+## 第三方组件
 
-- Install [themes and icon packs](https://serverbox.lollipopkit.com/docs/advanced/theme-packages/) from the built-in store, or make your own.
-- Biometric app lock, and encrypted backups and sync via iCloud or WebDAV with a password you choose.
-- iOS, watchOS, Android, macOS, Linux and Windows, in 17 languages.
+| 组件 | 位置 | 许可 |
+|---|---|---|
+| IronRDP | `third_party/ironrdp`（git submodule，分支 `serverbox`） | MIT / Apache-2.0 |
+| xterm.js | `harmony/entry/src/main/resources/rawfile/xterm` | MIT |
+| qrcode.js | `harmony/entry/src/main/resources/rawfile/qrcode` | MIT |
+| Noto Serif SC | `harmony/entry/src/main/resources/rawfile/fonts/NotoSerifSC-Regular.ttf` | SIL OFL 1.1 |
+| 图标包 / 主题数据 | `harmony/entry/src/main/resources/rawfile/store` | 见各 `manifest.toml` |
 
-## Help
+## 许可
 
-- [ServerBox Monitor](https://github.com/lollipopkit/flutter_server_box/tree/main/monitor) is a component you install on your servers. It is required for features that need to work while the app is closed — **push notifications**, **home-screen widgets**, and the **watch app**. It also offers another way to add a server: the app can connect to it over HTTP instead of SSH, which suits hosts whose SSH port you prefer not to expose, and gives charts historical data from before the app's first connection. Monitor also serves its own web panel.
-- **Agent skills:** This repository includes three skills for AI agents. Add them with
+本项目移植自 ServerBox，上游以 **GNU Affero General Public License v3.0** 分发，本仓库沿用同一许可，
+全文见 [LICENSE](LICENSE)（`harmony/entry/src/main/resources/rawfile/agpl.txt` 为随应用分发的副本）。
 
-  ```sh
-  npx skills add lollipopkit/flutter_server_box
-  ```
-
-  - [`serverbox-help`](.claude/skills/serverbox-help): using the app and deploying and configuring the Monitor — adding servers, why a feature is missing for a server, permissions, alerts, widgets, backups. The app's own Agent ships with it.
-  - [`serverbox-onboarding`](.claude/skills/serverbox-onboarding): working on the code — setting up the Flutter + Rust + Node environment, building and testing, and how the project works.
-  - [`serverbox-theme`](.claude/skills/serverbox-theme): making a theme package (`.fsbt`), validating it and publishing it to the theme store.
-
-  Their source is in this repository, so you can read what they will tell your Monitor before installing them.
-
-Before opening an issue, please:
-
-1. Use the bug report template.
-2. Confirm that the issue is caused by ServerBox.
-3. Concrete, constructive feedback is welcome. Subjective requests, such as preferring another UI, may not be accepted.
-
-## Contributions
-
-[CONTRIBUTING.md](CONTRIBUTING.md) covers the development setup, the commit convention, the checks to run, and how translations work.
-
-Contributors sign the [CLA](CLA.md) once by leaving a comment on their first pull request. It grants the right to ship your work in App Store builds alongside the AGPLv3 source. You retain the copyright to your work.
-
-If I forgot to add your name to the contributors list, please add a comment in the issue or PR you opened to let me know, I will add it as soon as possible.
-
-## My other apps
-
-- [LLMBox](https://github.com/lollipopkit/llmbox): a third-party client for the OpenAI API.
-- [MFuse](https://mfuse.lollipopkit.com): mounts SFTP, S3, WebDAV and more in macOS Finder through File Provider.
-
-## License
-
-`AGPL v3 lollipopkit & all contributors`
+二次分发与衍生作品需遵循 AGPL-3.0 的相应条款：分发修改版本时须提供完整对应源码，通过网络提供服务时
+须向使用者提供获取源码的途径。第三方组件的许可见上表与各自目录内的许可文件。

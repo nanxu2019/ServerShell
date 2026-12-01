@@ -1,4 +1,8 @@
-简体中文 | [English](README.md)
+> 本文档对应上游 ServerBox 的 Flutter 工程（`lib/`、`android/`、`ios/`、`linux/`、`macos/`、`windows/`），
+> 在本仓库中保持上游原样，供参考与复用 IronRDP 子模块。仓库首页介绍的是 HarmonyOS NEXT 移植版，
+> 代码位于 [`harmony/`](harmony/README.md)。
+
+简体中文 | [English](README_flutter.md)
 
 <h2 align="center">Flutter Server Box</h2>
 

@@ -1,4 +1,3 @@
-# ServerShell
 [简体中文](README.md) | [English](README_en.md) | 日本語
 
 <h2 align="center">ServerShell</h2>
@@ -16,20 +15,21 @@ NAPI ブリッジ経由で ArkTS から呼び出しています。
 - アプリ名：`ServerShell`
 - バンドル名：`top.nanxu.servershell`
 - モデルバージョン：`5.0.0`、`compatibleSdkVersion` 6.1.1(24)、`targetSdkVersion` 26.0.0
+- 移植版のソース：[`harmony/`](harmony/)
 
 ## スクリーンショット
 
 | サーバー一覧 | リアルタイム監視 | SSH ターミナル |
 |---|---|---|
-| <img src="docs/screenshots/01-servers.jpg" width="240" alt="サーバー一覧"> | <img src="docs/screenshots/02-monitor.jpg" width="240" alt="リアルタイム監視"> | <img src="docs/screenshots/03-terminal.jpg" width="240" alt="SSH ターミナル"> |
+| <img src="harmony/docs/screenshots/01-servers.jpg" width="240" alt="サーバー一覧"> | <img src="harmony/docs/screenshots/02-monitor.jpg" width="240" alt="リアルタイム監視"> | <img src="harmony/docs/screenshots/03-terminal.jpg" width="240" alt="SSH ターミナル"> |
 
 | ファイル管理（SFTP） | Docker コンテナ | 外観設定 |
 |---|---|---|
-| <img src="docs/screenshots/04-files.jpg" width="240" alt="ファイル管理"> | <img src="docs/screenshots/05-docker.jpg" width="240" alt="Docker コンテナ"> | <img src="docs/screenshots/06-appearance.jpg" width="240" alt="外観設定"> |
+| <img src="harmony/docs/screenshots/04-files.jpg" width="240" alt="ファイル管理"> | <img src="harmony/docs/screenshots/05-docker.jpg" width="240" alt="Docker コンテナ"> | <img src="harmony/docs/screenshots/06-appearance.jpg" width="240" alt="外観設定"> |
 
 | テーマストア · フォント | テーマストア · 背景 | アプリ設定 |
 |---|---|---|
-| <img src="docs/screenshots/07-theme-fonts.jpg" width="240" alt="テーマストア・フォント"> | <img src="docs/screenshots/08-theme-background.jpg" width="240" alt="テーマストア・背景"> | <img src="docs/screenshots/09-settings.jpg" width="240" alt="アプリ設定"> |
+| <img src="harmony/docs/screenshots/07-theme-fonts.jpg" width="240" alt="テーマストア・フォント"> | <img src="harmony/docs/screenshots/08-theme-background.jpg" width="240" alt="テーマストア・背景"> | <img src="harmony/docs/screenshots/09-settings.jpg" width="240" alt="アプリ設定"> |
 
 ## 機能一覧
 
@@ -48,21 +48,23 @@ NAPI ブリッジ経由で ArkTS から呼び出しています。
 ## リポジトリ構成
 
 ```
-harmony/                  HarmonyOS 移植版（このディレクトリ）
-AppScope/                 アプリ全体の設定とアイコン
-entry/                    メインモジュール（ArkTS + NAPI C++ + リソース）
-  src/main/ets/           ArkTS のビジネスコード
-    entryability/         アプリ／ウィジェットの Ability
-    model/ net/ store/    データモデル、ネットワーク診断、グローバル状態
-    service/              SSH / SFTP / RDP / VNC / テーマ / 多言語などの機能
-    util/ view/ pages/    ユーティリティ、コンポーネント、ページ
-    formwidget/           ホーム画面ウィジェットの UI
-  src/main/cpp/           NAPI ブリッジ（dlopen で libsbm_ssh.so を読み込み）
-  src/main/resources/     多言語リソース、フォント、アイコンパック、テーマストアのデータ
-crates/sbm_ssh/           Rust コア（russh + IronRDP + VNC、C ABI でエクスポート）
-docs/screenshots/         README 用スクリーンショット
-scripts/                  Rust クロスコンパイル用スクリプト
-../third_party/ironrdp/   IronRDP 依存（リポジトリ直下の git submodule、上流と共用）
+harmony/                  HarmonyOS NEXT 移植版
+  AppScope/               アプリ全体の設定とアイコン
+  entry/                  メインモジュール（ArkTS + NAPI C++ + リソース）
+    src/main/ets/         ArkTS のビジネスコード
+      entryability/       アプリ／ウィジェットの Ability
+      model/ net/ store/  データモデル、ネットワーク診断、グローバル状態
+      service/            SSH / SFTP / RDP / VNC / テーマ / 多言語などの機能
+      util/ view/ pages/  ユーティリティ、コンポーネント、ページ
+      formwidget/         ホーム画面ウィジェットの UI
+    src/main/cpp/         NAPI ブリッジ（dlopen で libsbm_ssh.so を読み込み）
+    src/main/resources/   多言語リソース、フォント、アイコンパック、テーマストアのデータ
+  crates/sbm_ssh/         Rust コア（russh + IronRDP + VNC、C ABI でエクスポート）
+  scripts/                Rust クロスコンパイル用スクリプト
+  docs/screenshots/       README 用スクリーンショット
+lib/ android/ ios/ linux/ 上流 ServerBox の Flutter プロジェクト（上流のまま）
+macos/ windows/ packages/
+third_party/ironrdp/      IronRDP 依存（git submodule、移植版と上流で共用）
 ```
 
 ## ビルド
@@ -79,6 +81,7 @@ scripts/                  Rust クロスコンパイル用スクリプト
 
 ```bash
 git submodule update --init --recursive
+cd harmony
 ohpm install
 ```
 
@@ -94,23 +97,29 @@ powershell -ExecutionPolicy Bypass -File scripts/build_rust_ohos.ps1
 
 ### 4. HAP のビルド
 
-DevEco Studio でプロジェクトを開いて `assembleHap` を実行するか、コマンドラインから hvigor タスクを実行します。
+DevEco Studio で `harmony/` を開いて `assembleHap` を実行するか、コマンドラインから hvigor タスクを実行します。
+
+## 上流の Flutter プロジェクト
+
+本リポジトリは [lollipopkit/flutter_server_box](https://github.com/lollipopkit/flutter_server_box) の fork です。
+`main` 上の本ページと `harmony/` 以外のディレクトリは上流の Flutter プロジェクトをそのまま保持しており、
+上流の手順でビルドできます。詳細は [README_flutter.md](README_flutter.md) を参照してください。
 
 ## サードパーティコンポーネント
 
 | コンポーネント | 場所 | ライセンス |
 |---|---|---|
-| IronRDP | `third_party/ironrdp`（リポジトリ直下の submodule、ブランチ `serverbox`） | MIT / Apache-2.0 |
-| xterm.js | `entry/src/main/resources/rawfile/xterm` | MIT |
-| qrcode.js | `entry/src/main/resources/rawfile/qrcode` | MIT |
-| Noto Serif SC | `entry/src/main/resources/rawfile/fonts/NotoSerifSC-Regular.ttf` | SIL OFL 1.1 |
-| アイコンパック / テーマデータ | `entry/src/main/resources/rawfile/store` | 各 `manifest.toml` を参照 |
+| IronRDP | `third_party/ironrdp`（git submodule、ブランチ `serverbox`） | MIT / Apache-2.0 |
+| xterm.js | `harmony/entry/src/main/resources/rawfile/xterm` | MIT |
+| qrcode.js | `harmony/entry/src/main/resources/rawfile/qrcode` | MIT |
+| Noto Serif SC | `harmony/entry/src/main/resources/rawfile/fonts/NotoSerifSC-Regular.ttf` | SIL OFL 1.1 |
+| アイコンパック / テーマデータ | `harmony/entry/src/main/resources/rawfile/store` | 各 `manifest.toml` を参照 |
 
 ## ライセンス
 
 本プロジェクトは ServerBox の移植版です。上流プロジェクトは **GNU Affero General Public License v3.0** で
-配布されており、本リポジトリも同じライセンスを採用します。全文は [LICENSE](../LICENSE) を参照してください
-（`entry/src/main/resources/rawfile/agpl.txt` はアプリに同梱される副本です）。
+配布されており、本リポジトリも同じライセンスを採用します。全文は [LICENSE](LICENSE) を参照してください
+（`harmony/entry/src/main/resources/rawfile/agpl.txt` はアプリに同梱される副本です）。
 
 再配布および派生作品は AGPL-3.0 の条件に従う必要があります。改変版を配布する場合は完全な対応ソースを提供し、
 ネットワーク経由でサービスを提供する場合は利用者がソースを取得できる手段を用意してください。
