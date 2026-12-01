@@ -1,0 +1,21 @@
+{
+  "string": [
+    { "name": "app_name", "value": "ServerShell" },
+    { "name": "internet_reason", "value": "连接 SSH 服务器并获取监控 Agent 指标数据" },
+    { "name": "keep_alive_reason", "value": "在后台保持 SSH 会话与文件传输不中断" },
+    { "name": "biometric_reason", "value": "启用应用生物认证以保护服务器配置与终端会话" },
+    { "name": "storage_reason", "value": "浏览并管理下载、文档、桌面公共目录中的文件" },
+    { "name": "notification_reason", "value": "显示 SSH 会话保活与文件传输进度通知" },
+    { "name": "module_desc", "value": "ServerShell 主模块" },
+    { "name": "EntryAbility_desc", "value": "ServerShell 主入口" },
+    { "name": "EntryAbility_label", "value": "ServerShell" },
+    { "name": "FormAbility_desc", "value": "服务器状态桌面卡片" },
+    { "name": "tab_server", "value": "服务器" },
+    { "name": "tab_ssh", "value": "终端" },
+    { "name": "tab_file", "value": "文件" },
+    { "name": "tab_monitor", "value": "监控" },
+    { "name": "tab_settings", "value": "设置" },
+    { "name": "snippet_shortcut", "value": "脚本片段" },
+    { "name": "ServerStatusCard_displayName", "value": "服务器状态" }
+  ]
+}

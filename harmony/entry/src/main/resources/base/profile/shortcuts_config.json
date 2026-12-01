@@ -1,0 +1,28 @@
+{
+  "shortcuts": [
+    {
+      "shortcutId": "shortcut_server_list",
+      "label": "$string:tab_server",
+      "icon": "$media:app_icon",
+      "wants": [
+        {
+          "bundleName": "top.nanxu.servershell",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility"
+        }
+      ]
+    },
+    {
+      "shortcutId": "shortcut_snippet",
+      "label": "$string:snippet_shortcut",
+      "icon": "$media:app_icon",
+      "wants": [
+        {
+          "bundleName": "top.nanxu.servershell",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "forms": [
+    {
+      "name": "ServerStatusCard",
+      "uiSyntax": "arkts",
+      "displayName": "$string:ServerStatusCard_displayName",
+      "description": "$string:FormAbility_desc",
+      "src": "./ets/formwidget/StatusCard.ets",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": true,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "07:30",
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": ["2*2", "2*4"]
+    }
+  ]
+}

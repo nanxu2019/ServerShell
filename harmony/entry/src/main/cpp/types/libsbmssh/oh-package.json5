@@ -1,0 +1,9 @@
+{
+  "name": "libsbmssh.so",
+  "version": "1.0.0",
+  "description": "NAPI bridge for Rust SSH core",
+  "main": "",
+  "author": "",
+  "license": "MIT",
+  "types": "./index.d.ts"
+}

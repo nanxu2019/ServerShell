@@ -1,0 +1,18 @@
+* text=auto
+
+*.ets text
+*.ts text
+*.rs text
+*.cpp text
+*.h text
+*.json5 text
+*.toml text
+*.ps1 text
+*.md text
+
+*.png binary
+*.jpg binary
+*.ttf binary
+*.bin binary
+*.so binary
+*.hap binary

@@ -1,0 +1,30 @@
+schema = 1
+name = "ServerBox official"
+
+[[theme]]
+id = "serverbox.one-dark-pro"
+name = "One Dark Pro"
+version = "1.1.0"
+sha256 = "577b5066d639165c94e6d0f990a84b50bbbc368319cad6a3a6cf93ae886284b1"
+size = 25333
+
+[[theme]]
+id = "serverbox.piggy"
+name = "Piggy"
+version = "1.0.0"
+sha256 = "cf723ade3ad1df3d92752e54da117addd62775762c4eaf4459e739a71281c47a"
+size = 45912
+
+[[theme]]
+id = "serverbox.pride"
+name = "Pride"
+version = "1.0.0"
+sha256 = "46fcfdf2d963459fb3802647f4a3de9a796749f0ed99c5b983c7fae5a8f56421"
+size = 33824
+
+[[icon]]
+id = "serverbox.devicons"
+name = "Devicons"
+version = "1.0.0"
+sha256 = "46d0fff73f7d5b8b415cd8c7c637b2d78626bb3641e2511183235dfa8b45bfa1"
+size = 79073

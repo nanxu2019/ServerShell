@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #FFFFFF; }
+    body { display: flex; align-items: center; justify-content: center; height: 100vh; }
+    #qr { line-height: 0; background: #FFFFFF; padding: 8px; }
+    #qr table { border-collapse: collapse; }
+    #qr td { width: 4px; height: 4px; }
+    #qr td.h { background: #111111; }
+    #qr td.l { background: #FFFFFF; }
+    #err { color: #F44336; font-size: 14px; }
+  </style>
+  <script src="qrcode.js"></script>
+  <script src="qrcode_UTF8.js"></script>
+</head>
+<body>
+  <div id="qr"></div>
+  <div id="err"></div>
+  <script>
+    function render(b64) {
+      try {
+        var text = atob(b64);
+        var qr = qrcode(0, 'L');
+        qr.addData(text, 'Byte');
+        qr.make();
+        var count = qr.getModuleCount();
+        // 按二维码版本动态选择单元格大小，保证完整显示并保留 4 模块静区
+        var cell = Math.max(2, Math.floor(270 / (count + 8)));
+        document.getElementById('qr').innerHTML = qr.createTableTag(cell, cell * 4);
+        document.getElementById('err').textContent = '';
+      } catch (e) {
+        document.getElementById('err').textContent = '二维码生成失败：' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

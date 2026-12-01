@@ -1,0 +1,35 @@
+# HarmonyOS / DevEco build output
+.hvigor/
+.cxx/
+build/
+oh_modules/
+*.har
+*.hap
+*.hsp
+*.app
+*.appx
+
+# IDE
+.idea/
+.codegenie/
+.cache/
+.vscode/
+
+# Rust
+target/
+**/.cargo/config.toml
+
+# native binaries (produced by scripts/build_rust_ohos.ps1)
+entry/libs/
+
+# logs, scratch files
+*.log
+.tmp_*
+tmp/
+tmp_recognize/
+save_ui_screenshot/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

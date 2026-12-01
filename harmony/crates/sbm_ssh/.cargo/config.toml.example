@@ -1,0 +1,9 @@
+[target.aarch64-unknown-linux-ohos]
+linker = "C:/path/to/deveco/sdk/default/openharmony/native/llvm/bin/clang.exe"
+ar = "C:/path/to/deveco/sdk/default/openharmony/native/llvm/bin/llvm-ar.exe"
+rustflags = ["-C", "link-arg=--target=aarch64-linux-ohos", "-C", "link-arg=-fuse-ld=lld"]
+
+[target.x86_64-unknown-linux-ohos]
+linker = "C:/path/to/deveco/sdk/default/openharmony/native/llvm/bin/clang.exe"
+ar = "C:/path/to/deveco/sdk/default/openharmony/native/llvm/bin/llvm-ar.exe"
+rustflags = ["-C", "link-arg=--target=x86_64-linux-ohos", "-C", "link-arg=-fuse-ld=lld"]

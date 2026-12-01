@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "harmony_server_box",
+  "version": "1.0.0",
+  "description": "ServerShell Android -> HarmonyOS NEXT migration (forked from ServerBox)",
+  "main": "",
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "dependencies": {},
+  "devDependencies": {}
+}

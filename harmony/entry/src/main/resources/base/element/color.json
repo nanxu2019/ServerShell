@@ -1,0 +1,12 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#FFFFFF" },
+    { "name": "primary", "value": "#007DFF" },
+    { "name": "card_bg", "value": "#F1F3F5" },
+    { "name": "text_primary", "value": "#182431" },
+    { "name": "text_secondary", "value": "#99182431" },
+    { "name": "ok_green", "value": "#4CAF50" },
+    { "name": "warn_orange", "value": "#FF9800" },
+    { "name": "err_red", "value": "#F44336" }
+  ]
+}

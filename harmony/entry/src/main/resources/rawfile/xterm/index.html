@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="./xterm.css">
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#0b0f14; overflow:hidden; }
+  #term { position:absolute; inset:0; padding:6px 4px 4px 6px; box-sizing:border-box; }
+  #hint { position:absolute; right:10px; top:6px; font:11px monospace; color:#5c6370; z-index:10; pointer-events:none; }
+  .xterm .xterm-viewport { background-color:#0b0f14 !important; }
+</style>
+</head>
+<body>
+<div id="term"></div>
+<div id="hint">SSH</div>
+<script src="./xterm.js"></script>
+<script src="./addon-fit.js"></script>
+<script>
+(function () {
+  var term = new Terminal({
+    cursorBlink: true,
+    cursorStyle: 'block',
+    fontFamily: '"HarmonyOS Sans Mono", "JetBrains Mono", Consolas, monospace',
+    fontSize: 13,
+    lineHeight: 1.15,
+    letterSpacing: 0,
+    scrollback: 5000,
+    convertEol: false,
+    allowTransparency: false,
+    theme: {
+      background: '#0b0f14',
+      foreground: '#d7dde5',
+      cursor: '#7cc4ff',
+      selectionBackground: '#264f78'
+    }
+  });
+  var fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(document.getElementById('term'));
+
+  function post(obj) {
+    if (window.nativeBridge && window.nativeBridge.postMessage) {
+      window.nativeBridge.postMessage(JSON.stringify(obj));
+    }
+  }
+
+  function syncSize() {
+    try { fit.fit(); } catch (e) { }
+    post({ type: 'resize', cols: term.cols, rows: term.rows });
+  }
+
+  window.term = {
+    // 以字节写入：xterm 内部做 UTF-8 流式解码，可正确处理跨包的多字节字符
+    writeB64: function (b64) {
+      try {
+        var bin = atob(b64);
+        var n = bin.length;
+        var bytes = new Uint8Array(n);
+        for (var i = 0; i < n; i++) { bytes[i] = bin.charCodeAt(i); }
+        term.write(bytes);
+      } catch (e) { }
+    },
+    clear: function () { term.reset(); },
+    setStatus: function (s) { document.getElementById('hint').textContent = s; },
+    focus: function () { term.focus(); },
+    // 注入全局快捷键表（chord -> command id）；ArkTS 在绑定变化时刷新
+    setKbChords: function (m) { kbChords = m || {}; }
+  };
+
+  // 全局快捷键拦截（对齐安卓终端 fallthrough 设计：仅拦截全局命令，其余交给 shell）
+  var kbChords = {};
+  var kcMap = {
+    8: 'Backspace', 9: 'Tab', 13: 'Enter', 27: 'Escape', 32: 'Space',
+    33: 'PageUp', 34: 'PageDown', 35: 'End', 36: 'Home',
+    37: '←', 38: '↑', 39: '→', 40: '↓', 46: 'Delete',
+    48: '0', 49: '1', 50: '2', 51: '3', 52: '4', 53: '5', 54: '6', 55: '7', 56: '8', 57: '9',
+    59: ';', 61: '=', 65: 'A', 66: 'B', 67: 'C', 68: 'D', 69: 'E', 70: 'F',
+    71: 'G', 72: 'H', 73: 'I', 74: 'J', 75: 'K', 76: 'L', 77: 'M', 78: 'N',
+    79: 'O', 80: 'P', 81: 'Q', 82: 'R', 83: 'S', 84: 'T', 85: 'U', 86: 'V',
+    87: 'W', 88: 'X', 89: 'Y', 90: 'Z',
+    112: 'F1', 113: 'F2', 114: 'F3', 115: 'F4', 116: 'F5', 117: 'F6',
+    118: 'F7', 119: 'F8', 120: 'F9', 121: 'F10', 122: 'F11', 123: 'F12',
+    186: ';', 187: '=', 188: ',', 189: '-', 190: '.', 191: '/', 192: '`',
+    219: '[', 220: '\\', 221: ']', 222: "'"
+  };
+  function kbChordOf(ev) {
+    var mods = [];
+    if (ev.ctrlKey || kbMods.ctrl) mods.push('Ctrl');
+    if (ev.metaKey || kbMods.meta) mods.push('Meta');
+    if (ev.altKey || kbMods.alt) mods.push('Alt');
+    if (ev.shiftKey || kbMods.shift) mods.push('Shift');
+    var name = null;
+    var k = ev.key;
+    if (k && k !== 'Unidentified' && k.length === 1) {
+      name = k === ' ' ? 'Space' : k.toUpperCase();
+    } else if (k && k !== 'Unidentified') {
+      var named = {
+        Escape: 'Escape', Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace',
+        ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓',
+        PageUp: 'PageUp', PageDown: 'PageDown', Home: 'Home', End: 'End',
+        Delete: 'Delete', Space: 'Space'
+      };
+      name = named[k] || (/^F([1-9]|1[0-2])$/.test(k) ? k : null);
+    } else {
+      // 注入事件 ev.key 可能为 Unidentified：用 keyCode 兜底
+      var kc = ev.keyCode;
+      name = kcMap[kc] || null;
+    }
+    if (!name) return null;
+    return mods.concat([name]).join('+');
+  }
+  // ArkWeb 对注入按键不保持修饰键状态（后续 keydown 的 ctrlKey 恒 false），JS 侧自行跟踪
+  var kbMods = { ctrl: false, alt: false, shift: false, meta: false };
+  function kbTrackMods(ev, isDown) {
+    if (ev.key === 'Control') kbMods.ctrl = isDown;
+    else if (ev.key === 'Alt') kbMods.alt = isDown;
+    else if (ev.key === 'Shift') kbMods.shift = isDown;
+    else if (ev.key === 'Meta') kbMods.meta = isDown;
+  }
+  window.addEventListener('keydown', function (ev) { kbTrackMods(ev, true); });
+  window.addEventListener('keyup', function (ev) { kbTrackMods(ev, false); });
+  window.addEventListener('blur', function () { kbMods.ctrl = false; kbMods.alt = false; kbMods.shift = false; kbMods.meta = false; });
+  term.attachCustomKeyEventHandler(function (ev) {
+    if (ev.type !== 'keydown') return true;
+    var keyName = (ev.key && ev.key !== 'Unidentified') ? ev.key : (kcMap[ev.keyCode] || '');
+    // Ctrl+数字：切换主页标签（homeTab 固定绑定）
+    if ((ev.ctrlKey || kbMods.ctrl) && !kbMods.meta && !kbMods.alt && /^[1-9]$/.test(keyName)) {
+      post({ type: 'kb', cmd: 'home.tab', digit: parseInt(keyName, 10) });
+      return false;
+    }
+    var c = kbChordOf(ev);
+    if (c && Object.prototype.hasOwnProperty.call(kbChords, c)) {
+      post({ type: 'kb', cmd: kbChords[c], digit: 0 });
+      return false;
+    }
+    return true;
+  });
+
+  term.onData(function (d) { post({ type: 'data', data: d }); });
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(syncSize, 150);
+  });
+  document.addEventListener('click', function () { term.focus(); });
+  setTimeout(function () { term.focus(); syncSize(); }, 120);
+})();
+</script>
+</body>
+</html>
